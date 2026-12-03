@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="SENTINEL Security Operations Center Dashboard">
+
+    <title>SENTINEL | Security Operations Center</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo-container">
+
+                <div class="logo-icon">S</div>
+
+                <div class="logo-text">
+                    <h2>SENTINEL</h2>
+                    <span>SECURITY OPERATIONS</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <span class="section-label">MAIN MENU</span>
+
+                <nav class="navigation">
+
+                    <a href="#overview" class="nav-link active">
+                        <span class="nav-icon">◈</span>
+                        Overview
+                    </a>
+
+                    <a href="#events" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        Security Events
+                    </a>
+
+                    <a href="#incidents" class="nav-link">
+                        <span class="nav-icon">⚑</span>
+                        Incidents
+                    </a>
+
+                    <a href="#threats" class="nav-link">
+                        <span class="nav-icon">⌁</span>
+                        Threat Intelligence
+                    </a>
+
+                    <a href="#network" class="nav-link">
+                        <span class="nav-icon">◎</span>
+                        Network Activity
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <span class="section-label">MANAGEMENT</span>
+
+                <nav class="navigation">
+
+                    <a href="#reports" class="nav-link">
+                        <span class="nav-icon">▧</span>
+                        Reports
+                    </a>
+
+                    <a href="#settings" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        Settings
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="analyst-profile">
+
+                    <div class="profile-avatar">SA</div>
+
+                    <div class="profile-info">
+                        <strong>Security Analyst</strong>
+                        <span>SOC Operator</span>
+                    </div>
+
+                    <span class="profile-menu">•••</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div class="page-heading">
+
+                    <h1>Security Overview</h1>
+
+                    <p>
+                        Monitor your security environment and detect threats.
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <div class="system-status">
+                        <span class="status-indicator"></span>
+                        SYSTEM ONLINE
+                    </div>
+
+                    <button class="notification-button"
+                        aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="header-date">
+                        <span>MONITORING CENTER</span>
+                        <strong>LIVE ENVIRONMENT</strong>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD OVERVIEW ================= -->
+
+            <section id="overview" class="dashboard-content">
+
+
+                <!-- PAGE INTRODUCTION -->
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Real-time security monitoring and analytics</p>
+                    </div>
+
+                    <button class="refresh-button" id="refreshBtn">
+                        ↻ Refresh Data
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+
+                <div class="stats-grid">
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-header">
+                            <span>Total Events</span>
+                            <span class="stat-icon">▤</span>
+                        </div>
+
+                        <h3 id="totalEvents">0</h3>
+
+                        <span class="stat-description">
+                            Security events detected
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-header">
+                            <span>Critical Alerts</span>
+                            <span class="stat-icon critical">!</span>
+                        </div>
+
+                        <h3 id="criticalAlerts">0</h3>
+
+                        <span class="stat-description">
+                            Critical severity events
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-header">
+                            <span>Failed Logins</span>
+                            <span class="stat-icon warning">⌁</span>
+                        </div>
+
+                        <h3 id="failedLogins">0</h3>
+
+                        <span class="stat-description">
+                            Failed authentication attempts
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-header">
+                            <span>Monitored Hosts</span>
+                            <span class="stat-icon">⌘</span>
+                        </div>
+
+                        <h3 id="monitoredHosts">0</h3>
+
+                        <span class="stat-description">
+                            Connected monitoring endpoints
+                        </span>
+
+                    </article>
+
+
+                </div>
+
+
+                <!-- ================= ANALYTICS ================= -->
+
+                <div class="analytics-grid">
+
+
+                    <!-- THREAT ACTIVITY -->
+
+                    <section class="panel threat-panel" id="threats">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Threat Activity</h3>
+                                <p>Security events over time</p>
+                            </div>
+
+                            <select id="timeFilter"
+                                aria-label="Threat activity time range">
+
+                                <option value="24h">Last 24 Hours</option>
+                                <option value="7d">Last 7 Days</option>
+                                <option value="30d">Last 30 Days</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="chart-container"
+                            id="threatChart">
+
+                            <canvas id="activityChart"></canvas>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SEVERITY DISTRIBUTION -->
+
+                    <section class="panel severity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Severity Distribution</h3>
+                                <p>Events classified by severity</p>
+                            </div>
+
+                        </div>
+
+                        <div class="severity-chart-container">
+
+                            <canvas id="severityChart"></canvas>
+
+                        </div>
+
+                        <div class="severity-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot critical"></span>
+                                Critical
+                                <strong id="criticalCount">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot high"></span>
+                                High
+                                <strong id="highCount">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot medium"></span>
+                                Medium
+                                <strong id="mediumCount">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot low"></span>
+                                Low
+                                <strong id="lowCount">0</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ================= SECURITY EVENTS ================= -->
+
+                <section class="panel events-panel" id="events">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Security Events</h3>
+                            <p>Recent detected security activities</p>
+                        </div>
+
+                        <div class="event-actions">
+
+                            <input
+                                type="search"
+                                id="eventSearch"
+                                placeholder="Search events..."
+                                aria-label="Search security events">
+
+                            <select id="severityFilter"
+                                aria-label="Filter by severity">
+
+                                <option value="all">All Severities</option>
+                                <option value="Critical">Critical</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table class="events-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>EVENT ID</th>
+                                    <th>EVENT TYPE</th>
+                                    <th>SOURCE IP</th>
+                                    <th>SEVERITY</th>
+                                    <th>TIMESTAMP</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="eventsTableBody">
+
+                                <!-- Events will be generated by JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="table-footer">
+
+                        <span id="eventCount">
+                            Showing 0 events
+                        </span>
+
+                        <div class="pagination">
+                            <button id="previousPage"
+                                aria-label="Previous page">
+                                ←
+                            </button>
+
+                            <span id="currentPage">1</span>
+
+                            <button id="nextPage"
+                                aria-label="Next page">
+                                →
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= BOTTOM PANELS ================= -->
+
+                <div class="bottom-grid">
+
+
+                    <!-- RECENT INCIDENTS -->
+
+                    <section class="panel incidents-panel"
+                        id="incidents">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Recent Incidents</h3>
+                                <p>Latest security incidents</p>
+                            </div>
+
+                            <a href="#events" class="view-all">
+                                View All
+                            </a>
+
+                        </div>
+
+                        <div id="incidentList"
+                            class="incident-list">
+
+                            <!-- Incidents will be generated by JavaScript -->
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- NETWORK ACTIVITY -->
+
+                    <section class="panel network-panel"
+                        id="network">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Network Activity</h3>
+                                <p>Network monitoring summary</p>
+                            </div>
+
+                            <span class="network-status">
+                                MONITORING
+                            </span>
+
+                        </div>
+
+
+                        <div class="network-stat">
+
+                            <span>Incoming Traffic</span>
+
+                            <strong id="incomingTraffic">
+                                0 MB/s
+                            </strong>
+
+                        </div>
+
+
+                        <div class="network-stat">
+
+                            <span>Outgoing Traffic</span>
+
+                            <strong id="outgoingTraffic">
+                                0 MB/s
+                            </strong>
+
+                        </div>
+
+
+                        <div class="network-stat">
+
+                            <span>Active Connections</span>
+
+                            <strong id="activeConnections">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="network-stat">
+
+                            <span>Suspicious Connections</span>
+
+                            <strong id="suspiciousConnections">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                </div>
+
+
+                <!-- ================= EVENT DETAILS MODAL ================= -->
+
+                <div class="modal-overlay"
+                    id="eventModal"
+                    aria-hidden="true">
+
+                    <div class="modal">
+
+                        <div class="modal-header">
+
+                            <h3>Event Details</h3>
+
+                            <button id="closeModal"
+                                aria-label="Close event details">
+                                ×
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body"
+                            id="eventDetails">
+
+                            <!-- Event details will be inserted by JavaScript -->
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="dashboard-footer">
+
+                <span>
+                    SENTINEL SOC PLATFORM
+                </span>
+
+                <span>
+                    Security Monitoring Interface · Version 1.0
+                </span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
